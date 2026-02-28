@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-jinn-green: #10b981;
+  --color-dune-sand: #e6ccb2;
+  --color-desert-night: #050810;
+  --color-arabian-gold: #fbbf24;
+  --color-blood-moon: #991b1b;
+  --color-magic-purple: #8b5cf6;
+  --color-mystic-teal: #0d9488;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-desert-night);
+    color: #d4d4d8;
+    /* zinc-300 */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+
+    /* A subtle mystical glow at the top */
+    background-image: radial-gradient(circle at top, rgba(26, 30, 54, 0.4) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  /* Selection styling */
+  ::selection {
+    background-color: rgba(251, 191, 36, 0.3);
+    /* arabian-gold/30 */
+    color: var(--color-arabian-gold);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    color: #f4f4f5;
+    /* zinc-100 */
+    letter-spacing: 0.025em;
+    /* tracking-wide */
+  }
+}
+
+/* Glassmorphism utilities */
+@layer utilities {
+  .glass-panel {
+    background-color: rgba(255, 255, 255, 0.05);
+    /* bg-white/5 */
+    backdrop-filter: blur(12px);
+    /* backdrop-blur-md */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* border-white/10 */
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    /* shadow-xl */
+  }
+
+  .glass-hover {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+
+  .glass-hover:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    /* hover:bg-white/10 */
+    border-color: rgba(255, 255, 255, 0.2);
+    /* hover:border-white/20 */
+  }
+}
